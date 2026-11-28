@@ -19,9 +19,18 @@ uint64_t pseudoRandomGenerator_LCG(uint64_t x, uint64_t a, uint64_t c)
     return (x * a + c);
 }
 
-void pseudoRandomGenerator_LCG_Full(int HowManyNumbers)
+void pseudoRandomGenerator_LCG_Full(int HowManyNumbers, uint32_t seed)
 {
 
+    if (seed)
+    {
+
+        srand((uint32_t)seed);
+    }
+    else
+    {
+        srand(time(NULL));
+    }
     uint64_t a = (rand2Calls() & ~(uint64_t)3) | 1; // a % 4 == 1
     uint64_t c = rand2Calls() | 1;                  // c is odd
     uint64_t x = 5;
@@ -38,23 +47,14 @@ void pseudoRandomGenerator_LCG_Full(int HowManyNumbers)
 }
 int main(int argc, char **argv)
 {
-    unsigned long long seed;
+    long seed;
 
     if (argc != 1)
     {
         seed = atol(argv[1]);
-        if (seed)
-        {
-
-            srand((uint32_t)seed);
-        }
-        else
-        {
-            srand(time(NULL));
-        }
     }
 
-    pseudoRandomGenerator_LCG_Full(5);
+    pseudoRandomGenerator_LCG_Full(5, seed);
 
     return 0;
 }
