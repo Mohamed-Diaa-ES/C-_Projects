@@ -38,14 +38,20 @@ void pseudoRandomGenerator_LCG_Full(int HowManyNumbers)
 }
 int main(int argc, char **argv)
 {
-    int seed;
-    if (argc == 1)
+    unsigned long long seed;
+
+    if (argc != 1)
     {
-        srand(time(NULL));
-    }else
-    {
-        seed =atol(argv[1]);
-        srand(seed);
+        seed = atol(argv[1]);
+        if (seed)
+        {
+
+            srand((uint32_t)seed);
+        }
+        else
+        {
+            srand(time(NULL));
+        }
     }
 
     pseudoRandomGenerator_LCG_Full(5);
@@ -53,7 +59,7 @@ int main(int argc, char **argv)
     return 0;
 }
 /**
- * commands 
+ * commands
  gcc C_CongurentialAlgorihtm.c  -o seeProg.exe
  ./seeProg.exe
  */
