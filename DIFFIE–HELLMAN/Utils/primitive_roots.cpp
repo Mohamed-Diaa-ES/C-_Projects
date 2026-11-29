@@ -1,47 +1,48 @@
 #include <iostream>
-
 #include <vector>
 #include <numeric>
+#include <cstdint>
 
 using namespace std;
 
-int main()
+inline __int128_t returnBaseUpdate(__int128_t p, __int128_t base)
 {
-    long long n = 37;
-    cout << "Enter a prime number: ";
-    cin >> n;
-    long long lastnumber = n - 1;
-
-    vector<long long> primitiveRoots;
-
-    for (long long a = 2; a < n; ++a)
+    if (p < 0)
     {
-        long long current_power = 1;
-        long long order = 0;
+        p *= -1;
+        p %= base;
 
-        for (long long m = 1; m <= lastnumber; ++m)
+        return base - p;
+    }
+    return p % base;
+}
+__int128_t FastExponentiation(__int128_t p, uint32_t exp, __int128_t mod)
+{
+
+    __int128_t res = 1;
+    p %= mod;
+    while (exp > 0)
+    {
+        if (exp & 1)
+            res = ((__uint128_t)res * p) % mod;
+        p = ((__uint128_t)p * p) % mod;
+        exp >>= 1;
+    }
+    return res;
+}
+
+vector<int> FindPrimitiveRootsOfMe(__int128_t FindInsideIt)
+{
+    vector<int> result;
+
+
+    for (__int128_t i = 0; i < FindInsideIt; i++)
+    {
+
+        for (__int128_t j = 0; j < FindInsideIt; j++)
         {
-            current_power = (current_power * a) % n;
 
-            if (current_power == 1)
-            {
-                order = m;
-                break;
-            }
-        }
 
-        if (order == lastnumber)
-        {
-            primitiveRoots.push_back(a);
         }
     }
-
-    cout << "we found  " << primitiveRoots.size() << " primitive roots for " << n << ":" << endl;
-    for (size_t i = 0; i < primitiveRoots.size(); ++i)
-    {
-        cout << primitiveRoots[i] << ", ";
-    }
-    cout << endl;
-
-    return 0;
 }
